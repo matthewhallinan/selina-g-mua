@@ -1,0 +1,342 @@
+/* ============================================
+   Selina G Bridal Makeup Artist
+   Single-page portfolio — luxury minimal
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #4a4340;
+  background-color: #faf8f6;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 1.2rem;
+  color: #6b5e55;
+}
+
+p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #7a706a;
+}
+
+/* --- Section shared --- */
+section {
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background-color: #c4b5a4;
+  border: none;
+  margin: 1.8rem auto 0;
+}
+
+/* ============================
+   HEADER / NAV
+   ============================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+header.scrolled {
+  background: rgba(250, 248, 246, 0.95);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+nav {
+  display: flex;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+nav a {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.9;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+header.scrolled nav a {
+  color: #6b5e55;
+}
+
+/* ============================
+   HERO
+   ============================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.hero-content p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+.hero-tagline {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 1.4rem;
+}
+
+/* ============================
+   GALLERY
+   ============================ */
+.gallery {
+  background-color: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 960px;
+  margin: 2.5rem auto 0;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  opacity: 0.85;
+}
+
+/* ============================
+   PACKAGES
+   ============================ */
+.packages {
+  background-color: #faf8f6;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+
+.package-card {
+  padding: 2.5rem 1.8rem;
+  background: #fff;
+  border: 1px solid #e8e2dc;
+}
+
+.package-card h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+  color: #6b5e55;
+}
+
+.package-card .price {
+  font-size: 1.6rem;
+  color: #4a4340;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.package-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.package-card li {
+  font-size: 0.95rem;
+  color: #7a706a;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #f0ebe6;
+}
+
+.package-card li:last-child {
+  border-bottom: none;
+}
+
+/* ============================
+   CONTACT
+   ============================ */
+.contact {
+  background-color: #f5f0eb;
+}
+
+.contact p {
+  margin-bottom: 2rem;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #6b5e55;
+  border-bottom: 1px solid #c4b5a4;
+  padding-bottom: 2px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #4a4340;
+  border-color: #4a4340;
+}
+
+.contact-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: #4a4340;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 640px) {
+  section {
+    padding: 3.5rem 1.2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  nav {
+    gap: 1.4rem;
+  }
+
+  nav a {
+    font-size: 0.75rem;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+}
