@@ -325,11 +325,36 @@ html:has(.lightbox[open]) {
   color: #6b5e55;
 }
 
-.package-card .price {
-  font-size: 1.6rem;
+.section-intro {
+  margin-top: 1.8rem;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.package-summary {
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+
+.package-enquire {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  align-self: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5e55;
+  border-bottom: 1px solid #c4b5a4;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.package-enquire:hover {
   color: #4a4340;
-  margin-bottom: 1rem;
-  font-weight: 300;
+  border-color: #4a4340;
 }
 
 .package-card ul {
@@ -346,6 +371,94 @@ html:has(.lightbox[open]) {
 
 .package-card li:last-child {
   border-bottom: none;
+}
+
+/* ============================
+   ABOUT
+   ============================ */
+.about {
+  background-color: #fff;
+}
+
+.about-text {
+  max-width: 620px;
+  margin: 2.5rem auto 0;
+}
+
+.about-text p {
+  max-width: none;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.about-text p:last-child {
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* ============================
+   FAQ
+   ============================ */
+.faq {
+  background-color: #faf8f6;
+}
+
+.faq-list {
+  max-width: 680px;
+  margin: 2.5rem auto 0;
+  text-align: left;
+}
+
+.faq details {
+  border-bottom: 1px solid #e8e2dc;
+}
+
+.faq details:first-child {
+  border-top: 1px solid #e8e2dc;
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.1rem 2rem 1.1rem 0;
+  position: relative;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: #4a4340;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus sign that turns into a minus when open */
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: #a8998c;
+}
+
+.faq details[open] summary::after {
+  content: "\2013";
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid #6b5e55;
+  outline-offset: 2px;
+}
+
+.faq details p {
+  max-width: none;
+  margin: 0;
+  padding: 0 2rem 1.2rem 0;
+}
+
+.faq details a {
+  border-bottom: 1px solid #c4b5a4;
 }
 
 /* ============================
