@@ -46,18 +46,18 @@
     <h2>Portfolio</h2>
     <hr class="section-divider">
     <div class="gallery-grid">
-      <img src="images/bridal-01.jpg" alt="Bride and groom celebrating at the wedding reception" width="800" height="800" loading="lazy">
-      <img src="images/bridal-02.jpg" alt="Bride seated during the ceremony" width="800" height="800" loading="lazy">
-      <img src="images/bridal-03.jpg" alt="Bride smiling in the wedding car, in black and white" width="800" height="800" loading="lazy">
-      <img src="images/bridal-05.jpg" alt="Bride getting ready, reflected in a mirror, in black and white" width="800" height="800" loading="lazy">
-      <img src="images/bridal-06.jpg" alt="Eyeliner being applied to a bride" width="800" height="800" loading="lazy">
-      <img src="images/bridal-07.jpg" alt="Bride in a feathered gown checking her look in a mirror" width="800" height="800" loading="lazy">
-      <img src="images/bridal-09.jpg" alt="Bride and groom kissing beside a vintage wedding car" width="800" height="800" loading="lazy">
-      <img src="images/bridal-11.jpg" alt="Close-up of a bride's eye makeup and blush" width="800" height="800" loading="lazy">
-      <img src="images/bridal-12.jpg" alt="Bride and groom leaving the ceremony through a ribbon send-off" width="800" height="800" loading="lazy">
-      <img src="images/bridal-13.jpg" alt="Bride and groom walking hand in hand through a garden" width="800" height="800" loading="lazy">
-      <img src="images/bridal-14.jpg" alt="Bride looking over her shoulder at the reception" width="800" height="800" loading="lazy">
-      <img src="images/bridal-15.jpg" alt="Wedding ceremony in a chandelier-lit room" width="800" height="800" loading="lazy">
+      <a class="gallery-item" href="images/bridal-01.jpg"><img src="images/bridal-01.jpg" alt="Bride and groom celebrating at the wedding reception" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-02.jpg"><img src="images/bridal-02.jpg" alt="Bride seated during the ceremony" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-03.jpg"><img src="images/bridal-03.jpg" alt="Bride smiling in the wedding car, in black and white" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-05.jpg"><img src="images/bridal-05.jpg" alt="Bride getting ready, reflected in a mirror, in black and white" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-06.jpg"><img src="images/bridal-06.jpg" alt="Eyeliner being applied to a bride" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-07.jpg"><img src="images/bridal-07.jpg" alt="Bride in a feathered gown checking her look in a mirror" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-09.jpg"><img src="images/bridal-09.jpg" alt="Bride and groom kissing beside a vintage wedding car" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-11.jpg"><img src="images/bridal-11.jpg" alt="Close-up of a bride's eye makeup and blush" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-12.jpg"><img src="images/bridal-12.jpg" alt="Bride and groom leaving the ceremony through a ribbon send-off" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-13.jpg"><img src="images/bridal-13.jpg" alt="Bride and groom walking hand in hand through a garden" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-14.jpg"><img src="images/bridal-14.jpg" alt="Bride looking over her shoulder at the reception" width="800" height="800" loading="lazy"></a>
+      <a class="gallery-item" href="images/bridal-15.jpg"><img src="images/bridal-15.jpg" alt="Wedding ceremony in a chandelier-lit room" width="800" height="800" loading="lazy"></a>
     </div>
   </section>
 
@@ -134,6 +134,77 @@
   <footer>
     <p>&copy; 2026 Selina G Bridal Makeup Artist</p>
   </footer>
+
+  <!-- ========== PHOTO VIEWER (opens when a gallery photo is clicked) ========== -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <img class="lightbox-image" src="" alt="">
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
+    <p class="lightbox-counter" aria-live="polite"></p>
+  </dialog>
+
+  <!-- Photo viewer: click, arrow keys, swipe; Esc or a click outside the photo closes it -->
+  <script>
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      if (!dialog || typeof dialog.showModal !== 'function') return; // very old browsers just open the image file
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+      var image = dialog.querySelector('.lightbox-image');
+      var counter = dialog.querySelector('.lightbox-counter');
+      var current = 0;
+      var opener = null;
+
+      function show(index) {
+        current = (index + links.length) % links.length;
+        var thumb = links[current].querySelector('img');
+        image.src = links[current].getAttribute('href');
+        image.alt = thumb ? thumb.alt : '';
+        counter.textContent = (current + 1) + ' / ' + links.length;
+      }
+
+      links.forEach(function (link, index) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          opener = link;
+          show(index);
+          dialog.showModal();
+        });
+      });
+
+      dialog.querySelector('.lightbox-prev').addEventListener('click', function () { show(current - 1); });
+      dialog.querySelector('.lightbox-next').addEventListener('click', function () { show(current + 1); });
+      dialog.querySelector('.lightbox-close').addEventListener('click', function () { dialog.close(); });
+
+      // A click on the dark background (the dialog itself, not its contents) closes it
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+
+      // Swipe left or right on phones
+      var touchStartX = null;
+      dialog.addEventListener('touchstart', function (event) {
+        touchStartX = event.touches[0].clientX;
+      }, { passive: true });
+      dialog.addEventListener('touchend', function (event) {
+        if (touchStartX === null) return;
+        var distance = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) > 50) show(distance < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      });
+
+      // Return keyboard focus to the photo that was opened
+      dialog.addEventListener('close', function () {
+        if (opener) opener.focus();
+      });
+    })();
+  </script>
 
   <!-- Minimal JS: header background on scroll -->
   <script>
