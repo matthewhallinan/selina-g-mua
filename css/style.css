@@ -1,6 +1,6 @@
 /* ============================================
    Selina G Bridal Makeup Artist
-   Single-page portfolio — luxury minimal
+   Single-page portfolio, luxury minimal
    ============================================ */
 
 /* --- Reset & Base --- */
@@ -443,7 +443,7 @@ html:has(.lightbox[open]) {
 }
 
 .faq details[open] summary::after {
-  content: "\2013";
+  content: "\2212"; /* minus sign */
 }
 
 .faq summary:focus-visible {
