@@ -72,7 +72,9 @@ section {
   height: 1px;
   background-color: #c4b5a4;
   border: none;
-  margin: 1.8rem auto 0;
+  /* Same space above and below the line in every section. The element after
+     the line must not add its own top margin, or the gap below grows. */
+  margin: 1.8rem auto;
 }
 
 /* ============================
@@ -157,7 +159,7 @@ nav a:hover {
 }
 
 .intro-tagline {
-  margin-top: 1.6rem;
+  margin-top: 0;
   font-size: clamp(1.1rem, 1.7vw, 1.5rem);
   font-style: italic;
   letter-spacing: 0.03em;
@@ -190,7 +192,7 @@ nav a:hover {
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   max-width: 960px;
-  margin: 2.5rem auto 0;
+  margin: 0 auto;
 }
 
 .gallery-grid img {
@@ -326,7 +328,7 @@ html:has(.lightbox[open]) {
 }
 
 .section-intro {
-  margin-top: 1.8rem;
+  margin-top: 0;
 }
 
 .package-card {
@@ -382,7 +384,7 @@ html:has(.lightbox[open]) {
 
 .about-text {
   max-width: 620px;
-  margin: 2.5rem auto 0;
+  margin: 0 auto;
 }
 
 .about-text p {
@@ -406,7 +408,7 @@ html:has(.lightbox[open]) {
 
 .faq-list {
   max-width: 680px;
-  margin: 2.5rem auto 0;
+  margin: 0 auto;
   text-align: left;
 }
 
