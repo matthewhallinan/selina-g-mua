@@ -552,12 +552,18 @@ footer {
     gap: 3px;
   }
 
+  /* Five nav links must fit across a 320px phone */
+  header {
+    padding: 1rem 0.75rem;
+  }
+
   nav {
-    gap: 1.4rem;
+    gap: 1rem;
   }
 
   nav a {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
   }
 
   .contact-links {
